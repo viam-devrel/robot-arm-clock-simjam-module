@@ -2,6 +2,10 @@
 
 A wall of 24 simulated arms that draws the time, four digits of six arms each. While the clock runs, it redraws the time whenever the minute changes and drops a "seconds block" once a second.
 
+| MuJoCo | Isaac Sim |
+|---|---|
+| ![The clock in MuJoCo showing 4:28](docs/img/clock-mujoco.png) | ![The clock in Isaac Sim showing 4:28](docs/img/clock-isaac.png) |
+
 - Module in the Viam registry: [`hackathons:robot-arm-clock`](https://app.viam.com/module/hackathons/robot-arm-clock)
 - Module source and full docs: [`robot-arm-clock/`](robot-arm-clock/README.md)
 - Simulation world configs: [`mujoco.json`](mujoco.json) (MuJoCo) and [`isaac.json`](isaac.json) (Isaac Sim). Paste either into a machine's CONFIGURE → JSON.
