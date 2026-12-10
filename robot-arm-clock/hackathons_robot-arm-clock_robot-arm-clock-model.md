@@ -1,47 +1,36 @@
 # Model hackathons:robot-arm-clock:robot-arm-clock-model
 
-Provide a description of the model and any relevant information.
+Draws the time on a wall of 24 simulated arms (four digits of six arms each), and drops a "seconds block" once a second while the clock runs.
 
 ## Configuration
-The following attribute template can be used to configure this model:
 
 ```json
 {
-"attribute_1": <float>,
-"attribute_2": <string>
+  "world": "sim-world",
+  "timezone": "America/New_York",
+  "autostart": true
 }
 ```
 
 ### Attributes
 
-The following attributes are available for this model:
+| Name        | Type    | Inclusion | Description |
+|-------------|---------|-----------|-------------|
+| `world`     | string  | Optional  | The generic component that moves the props. Default `sim-world`. |
+| `timezone`  | string  | Optional  | An IANA time zone name. Default: the machine's local time. |
+| `autostart` | boolean | Optional  | Start the clock as soon as the service starts. Default `false`. |
 
-| Name          | Type   | Inclusion | Description                |
-|---------------|--------|-----------|----------------------------|
-| `attribute_1` | float  | Required  | Description of attribute 1 |
-| `attribute_2` | string | Optional  | Description of attribute 2 |
-
-### Example Configuration
-
-```json
-{
-  "attribute_1": 1.0,
-  "attribute_2": "foo"
-}
-```
+The service also depends on the arms `d1-arm-1` through `d4-arm-6`.
 
 ## DoCommand
 
-If your model implements DoCommand, provide an example payload of each command that is supported and the arguments that can be used. If your model does not implement DoCommand, remove this section.
+| Command | Does | Returns |
+|---------|------|---------|
+| `{"command": "start"}` | Starts the clock. | `{"running": true}` |
+| `{"command": "stop"}` | Stops the clock. | `{"running": false}` |
+| `{"command": "show", "text": "12:34"}` | Stops the clock and draws the text. | `{"showing": "12:34"}` |
+| `{"command": "status"}` | Reports what the clock is doing. | `{"running": ..., "showing": ...}` |
+| `{"command": "reset"}` | Stops the clock, parks the fill bars and the seconds block, and sends every arm to all-zero joints. | `{"reset": true, "running": false, "run_time_s": ...}` |
+| `{"command": "run"}` | Stops the clock, draws the current time once, drops the seconds block once, then reads back every arm's joints to check them. | `{"passed": ..., "summary": "...", "metrics": {...}}` |
 
-### Example DoCommand
-
-```json
-{
-  "command_name": {
-    "arg1": "foo",
-    "arg2": 1
-  }
-}
-```
-
+`run` passes when every joint is within 1 degree of its target. Its metrics are `text`, `show_time_s`, `run_time_s`, `arms_checked`, `segments_drawn`, `fill_bars_placed`, `max_joint_error_deg` and `arms_off_target`.
