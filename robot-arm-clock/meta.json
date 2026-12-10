@@ -2,9 +2,17 @@
   "$schema": "https://dl.viam.dev/module.schema.json",
   "module_id": "hackathons:robot-arm-clock",
   "visibility": "public",
-  "url": "",
+  "url": "https://github.com/viam-devrel/robot-arm-clock-simjam-module",
   "description": "Modular generic service: robot-arm-clock-model",
   "markdown_link": "README.md",
+  "models": [
+    {
+      "api": "rdk:service:generic",
+      "model": "hackathons:robot-arm-clock:robot-arm-clock-model",
+      "markdown_link": "hackathons_robot-arm-clock_robot-arm-clock-model.md",
+      "short_description": "Draws the time on a wall of 24 simulated arms."
+    }
+  ],
   "entrypoint": "dist/main",
   "first_run": "",
   "build": {
