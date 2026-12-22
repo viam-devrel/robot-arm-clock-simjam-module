@@ -946,8 +946,7 @@
       "api": "rdk:service:generic",
       "model": "hackathons:robot-arm-clock:robot-arm-clock-model",
       "attributes": {
-        "genericcomponent": "sim-world",
-        "camera": "front-camera",
+        "world": "sim-world",
         "timezone": "America/New_York"
       }
     }

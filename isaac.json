@@ -1,0 +1,981 @@
+{
+  "components": [
+    {
+      "name": "sim-world",
+      "api": "rdk:component:generic",
+      "attributes": {
+        "props": [
+          {
+            "fixed": true,
+            "color": [
+              0.15,
+              0.17,
+              0.22
+            ],
+            "name": "d1-ledge",
+            "scale": [
+              10,
+              1.2,
+              0.4
+            ],
+            "position": [
+              -2.125,
+              -0.03,
+              1.2
+            ],
+            "size": 0.05
+          },
+          {
+            "color": [
+              1,
+              1,
+              1
+            ],
+            "name": "d1-fill",
+            "scale": [
+              9,
+              0.8,
+              1.6
+            ],
+            "position": [
+              -2.125,
+              0.6,
+              0.05
+            ],
+            "size": 0.05
+          },
+          {
+            "fixed": true,
+            "color": [
+              0.15,
+              0.17,
+              0.22
+            ],
+            "name": "d2-ledge",
+            "scale": [
+              10,
+              1.2,
+              0.4
+            ],
+            "position": [
+              -0.875,
+              -0.03,
+              1.2
+            ],
+            "size": 0.05
+          },
+          {
+            "color": [
+              1,
+              1,
+              1
+            ],
+            "name": "d2-fill",
+            "scale": [
+              9,
+              0.8,
+              1.6
+            ],
+            "position": [
+              -0.875,
+              0.6,
+              0.05
+            ],
+            "size": 0.05
+          },
+          {
+            "fixed": true,
+            "color": [
+              0.15,
+              0.17,
+              0.22
+            ],
+            "scale": [
+              10,
+              1.2,
+              0.4
+            ],
+            "name": "d3-ledge",
+            "position": [
+              0.875,
+              -0.03,
+              1.2
+            ],
+            "size": 0.05
+          },
+          {
+            "color": [
+              1,
+              1,
+              1
+            ],
+            "name": "d3-fill",
+            "scale": [
+              9,
+              0.8,
+              1.6
+            ],
+            "position": [
+              0.875,
+              0.6,
+              0.05
+            ],
+            "size": 0.05
+          },
+          {
+            "fixed": true,
+            "color": [
+              0.15,
+              0.17,
+              0.22
+            ],
+            "name": "d4-ledge",
+            "scale": [
+              10,
+              1.2,
+              0.4
+            ],
+            "position": [
+              2.125,
+              -0.03,
+              1.2
+            ],
+            "size": 0.05
+          },
+          {
+            "color": [
+              1,
+              1,
+              1
+            ],
+            "name": "d4-fill",
+            "scale": [
+              9,
+              0.8,
+              1.6
+            ],
+            "position": [
+              2.125,
+              0.6,
+              0.05
+            ],
+            "size": 0.05
+          },
+          {
+            "fixed": true,
+            "color": [
+              1,
+              1,
+              1
+            ],
+            "name": "colon-top",
+            "position": [
+              0,
+              -0.1,
+              1.625
+            ],
+            "size": 0.15
+          },
+          {
+            "fixed": true,
+            "color": [
+              1,
+              1,
+              1
+            ],
+            "name": "colon-bottom",
+            "position": [
+              0,
+              -0.1,
+              0.875
+            ],
+            "size": 0.15
+          },
+          {
+            "color": [
+              1,
+              0.35,
+              0.1
+            ],
+            "name": "seconds-block",
+            "position": [
+              0,
+              1,
+              0.06
+            ],
+            "size": 0.12
+          }
+        ],
+        "lighting": {
+          "lights": [
+            {
+              "type": "directional",
+              "direction": [
+                0,
+                1,
+                0
+              ],
+              "position": [
+                0,
+                -6.8,
+                1.25
+              ]
+            }
+          ]
+        },
+        "livestream": false
+      },
+      "model": "viam-labs:isaac-sim:world"
+    },
+    {
+      "name": "front-camera",
+      "api": "rdk:component:camera",
+      "attributes": {
+        "width": 1280,
+        "height": 720,
+        "world": "sim-world",
+        "target": [
+          0,
+          0,
+          1.25
+        ],
+        "fov_deg": 55,
+        "position": [
+          0,
+          -6.8,
+          1.25
+        ]
+      },
+      "model": "viam-labs:isaac-sim:camera"
+    },
+    {
+      "model": "viam-labs:isaac-sim:obstacle",
+      "name": "wall",
+      "api": "rdk:component:generic",
+      "attributes": {
+        "color": [
+          0.15,
+          0.17,
+          0.22
+        ],
+        "world": "sim-world"
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 0,
+          "y": 0,
+          "x": 0
+        },
+        "geometry": {
+          "z": 2800,
+          "y": 100,
+          "x": 6000,
+          "type": "box",
+          "translation": {
+            "z": 1400,
+            "y": 50,
+            "x": 0
+          }
+        }
+      }
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d1-arm-1",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 2000,
+          "y": 0,
+          "x": -2500
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d1-arm-2",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 2000,
+          "y": 0,
+          "x": -1750
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d1-arm-3",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 1250,
+          "y": 0,
+          "x": -2500
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d1-arm-4",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 1250,
+          "y": 0,
+          "x": -1750
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    },
+    {
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 500,
+          "y": 0,
+          "x": -2500
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      },
+      "name": "d1-arm-5",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "model": "viam-labs:isaac-sim:arm"
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d1-arm-6",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 500,
+          "y": 0,
+          "x": -1750
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d2-arm-1",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 2000,
+          "y": 0,
+          "x": -1250
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    },
+    {
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 2000,
+          "y": 0,
+          "x": -500
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      },
+      "name": "d2-arm-2",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "model": "viam-labs:isaac-sim:arm"
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d2-arm-3",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 1250,
+          "y": 0,
+          "x": -1250
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d2-arm-4",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 1250,
+          "y": 0,
+          "x": -500
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    },
+    {
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 500,
+          "y": 0,
+          "x": -1250
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      },
+      "name": "d2-arm-5",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "model": "viam-labs:isaac-sim:arm"
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d2-arm-6",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 500,
+          "y": 0,
+          "x": -500
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d3-arm-1",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 2000,
+          "y": 0,
+          "x": 500
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    },
+    {
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 2000,
+          "y": 0,
+          "x": 1250
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      },
+      "name": "d3-arm-2",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "model": "viam-labs:isaac-sim:arm"
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d3-arm-3",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 1250,
+          "y": 0,
+          "x": 500
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d3-arm-4",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 1250,
+          "y": 0,
+          "x": 1250
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    },
+    {
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 500,
+          "y": 0,
+          "x": 500
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      },
+      "name": "d3-arm-5",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "model": "viam-labs:isaac-sim:arm"
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d3-arm-6",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 500,
+          "y": 0,
+          "x": 1250
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    },
+    {
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 2000,
+          "y": 0,
+          "x": 1750
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      },
+      "name": "d4-arm-1",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "model": "viam-labs:isaac-sim:arm"
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d4-arm-2",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 2000,
+          "y": 0,
+          "x": 2500
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d4-arm-3",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 1250,
+          "y": 0,
+          "x": 1750
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d4-arm-4",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 1250,
+          "y": 0,
+          "x": 2500
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d4-arm-5",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 500,
+          "y": 0,
+          "x": 1750
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    },
+    {
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "d4-arm-6",
+      "api": "rdk:component:arm",
+      "attributes": {
+        "max_joint_deg_s": 30,
+        "world": "sim-world",
+        "asset": "lite6",
+        "path_tolerance_delta_deg": 0.8
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "z": 500,
+          "y": 0,
+          "x": 2500
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "z": 0,
+            "y": -1,
+            "x": 0,
+            "th": -90
+          }
+        }
+      }
+    }
+  ],
+  "services": [
+    {
+      "name": "simjam-test",
+      "api": "rdk:service:generic",
+      "attributes": {
+        "world": "sim-world",
+        "timezone": "America/New_York"
+      },
+      "model": "hackathons:robot-arm-clock:robot-arm-clock-model"
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "viam-labs:isaac-sim",
+      "type": "registry",
+      "name": "viam-labs_isaac-sim",
+      "version": "0.0.7"
+    },
+    {
+      "module_id": "hackathons:robot-arm-clock",
+      "type": "registry",
+      "name": "hackathons_robot-arm-clock",
+      "version": "latest"
+    }
+  ]
+}
